@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact List</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #eef2ff; color: #111827; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; background: #1e3a8a; color: white; }
+        .topbar a { color: #bfdbfe; text-decoration: none; margin-left: 14px; }
+        .container { max-width: 960px; margin: 36px auto; padding: 0 16px; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 24px rgba(15,23,42,.08); }
+        th, td { padding: 16px 18px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #eff6ff; }
+        tr:last-child td { border-bottom: none; }
+        .empty { padding: 36px; background: white; border-radius: 16px; box-shadow: 0 10px 24px rgba(15,23,42,.08); margin-top: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div>Saved Contacts</div>
+        <div>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </div>
+    <div class="container">
+        {% if contacts.exists %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for contact in contacts %}
+                        <tr>
+                            <td>{{ contact.name }}</td>
+                            <td>{{ contact.email }}</td>
+                            <td>{{ contact.phone }}</td>
+                            <td>{{ contact.address }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="empty">
+                <p>No contacts saved yet.</p>
+                <p><a href="{% url 'contact_add' %}">Add your first contact</a></p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
